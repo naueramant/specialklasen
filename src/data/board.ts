@@ -12,7 +12,6 @@ export interface BoardPost {
 export interface BoardTerm {
   year: number;
   // date of the general meeting that elected this board (YYYY-MM-DD), when known
-  elected?: string;
   posts: BoardPost[];
 }
 
@@ -29,7 +28,6 @@ export const BOARD_TERMS: BoardTerm[] = [
   },
   {
     year: 2025,
-    elected: '2025-11-08',
     posts: [
       { post: 'Formand', title: 'Pinot Noirhty', member: 'jeppe' },
       { post: 'Næstformand', title: 'Nippleolo', member: 'mads' },
@@ -41,11 +39,13 @@ export const BOARD_TERMS: BoardTerm[] = [
   // not in the minutes yet; an empty list shows as "Udfyldes snart"
   {
     year: 2024,
-    posts: [],
+    posts: [
+      { post: 'Kasserer', title: 'Stokken', member: 'mads' },
+      { post: 'Revisor', title: 'Plukkeren', member: 'jonas' },
+    ],
   },
   {
     year: 2023,
-    elected: '2023-11-23',
     posts: [
       { post: 'Formand', title: 'Stordruen', member: 'jonas' },
       { post: 'Næstformand', title: 'Ædeldruen', member: 'jacob' },

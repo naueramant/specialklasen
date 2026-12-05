@@ -5,7 +5,6 @@ import PageIntro from '../../components/PageIntro';
 import { BOARD_TERMS, type BoardPost } from '../../data/board';
 import { getMember } from '../../data/members';
 import { useDocumentTitle } from '../../hooks/useDocumentTitle';
-import { formatDate } from '../../utils/format';
 import styles from './index.module.scss';
 
 const CHAIR = 'Formand';
@@ -15,12 +14,26 @@ const STANDING_POSTS = [CHAIR, 'Næstformand', 'Kasserer', 'Revisor'];
 const otherPosts = [...new Set(BOARD_TERMS.flatMap((term) => term.posts.map((p) => p.post)).filter((post) => !STANDING_POSTS.includes(post)))];
 
 const columns = [
-  ...STANDING_POSTS.map((label) => ({ label, matches: (p: BoardPost) => p.post === label })),
-  ...(otherPosts.length ? [{ label: otherPosts.join(' / '), matches: (p: BoardPost) => !STANDING_POSTS.includes(p.post) }] : []),
+  ...STANDING_POSTS.map((label) => ({
+    label,
+    matches: (p: BoardPost) => p.post === label,
+  })),
+  ...(otherPosts.length
+    ? [
+        {
+          label: otherPosts.join(' / '),
+          matches: (p: BoardPost) => !STANDING_POSTS.includes(p.post),
+        },
+      ]
+    : []),
 ];
 
 // One seat on the sitting board, set like a bottle label: vintage, name, origin
-const Seat: FunctionComponent<{ post: BoardPost; year: number; lead: boolean }> = ({ post, year, lead }) => {
+const Seat: FunctionComponent<{
+  post: BoardPost;
+  year: number;
+  lead: boolean;
+}> = ({ post, year, lead }) => {
   const member = getMember(post.member);
 
   return (
@@ -51,10 +64,7 @@ const BoardPage: FunctionComponent = () => {
       </PageIntro>
 
       {current && (
-        <LedgerSection
-          title="Siddende bestyrelse"
-          tally={current.elected ? `Valgt ${formatDate(current.elected, { day: 'numeric', month: 'short', year: 'numeric' })}` : String(current.year)}
-        >
+        <LedgerSection title="Siddende bestyrelse" tally={String(current.year)}>
           <ul className={styles.seats}>
             {seats.map((post) => (
               <Seat key={post.post} post={post} year={current.year} lead={post.post === CHAIR} />

@@ -3,21 +3,23 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router';
 import Page from './components/Page';
+import DecemberSnow from './components/Snow';
 import './index.scss';
 import IndexPage from './pages';
 import AdminPage from './pages/admin';
-import ArticleOfAssociationPage from './pages/articleOfAssociation';
-import CalendarPage from './pages/calendar';
-import CellarPage from './pages/cellar';
-import { queryClient } from './services/api/client';
 import AlbumsPage from './pages/albums';
 import AlbumDetailsPage from './pages/albums/AlbumDetails';
+import ArticleOfAssociationPage from './pages/articleOfAssociation';
 import BoardPage from './pages/board';
+import CalendarPage from './pages/calendar';
+import CellarPage from './pages/cellar';
 import DownloadsPage from './pages/downloads';
+import { queryClient } from './services/api/client';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    {new Date().getMonth() === 11 && <div className="snowfall" aria-hidden="true"></div>}
+    {/* {new Date().getMonth() === 11 && <div className="snowfall" aria-hidden="true"></div>} */}
+    <DecemberSnow />
 
     <QueryClientProvider client={queryClient}>
       <BrowserRouter>
