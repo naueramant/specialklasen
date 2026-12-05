@@ -36,12 +36,14 @@ export const BOARD_TERMS: BoardTerm[] = [
       { post: 'Pøbel', title: 'Zinfandelicious', member: 'jacob' },
     ],
   },
-  // not in the minutes yet; an empty list shows as "Udfyldes snart"
   {
     year: 2024,
     posts: [
+      { post: 'Formand', title: 'Stordruen', member: 'jacob' },
+      { post: 'Næstformand', title: 'Ædeldruen', member: 'peter' },
       { post: 'Kasserer', title: 'Stokken', member: 'mads' },
       { post: 'Revisor', title: 'Plukkeren', member: 'jonas' },
+      { post: 'Pøbel', title: 'Lilledruen', member: 'jeppe' },
     ],
   },
   {
